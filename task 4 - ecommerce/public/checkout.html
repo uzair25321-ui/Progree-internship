@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Storefront</title>
+  <link rel="stylesheet" href="/retail.css">
+</head>
+<body>
+  <div id="offerBar" class="offer-bar" hidden></div>
+  <div id="navbar"></div>
+  <main class="container main">
+    <div class="page-head"><h1>Checkout</h1></div>
+    <div class="checkout-steps">
+      <span class="checkout-step done"><b>✓</b> Cart</span><span class="checkout-divider"></span>
+      <span class="checkout-step active"><b>2</b> Shipping &amp; payment</span><span class="checkout-divider"></span>
+      <span class="checkout-step"><b>3</b> Confirmation</span>
+    </div>
+    <div class="two-col">
+      <form id="shippingForm" class="form-panel">
+        <h2>Shipping information</h2>
+        <label>Full name<input name="fullName" required maxlength="120" autocomplete="name"></label>
+        <label>Address<input name="address" required maxlength="120" autocomplete="street-address"></label>
+        <div class="form-grid">
+          <label>City<input name="city" required maxlength="120" autocomplete="address-level2"></label>
+          <label>Postal code<input name="postalCode" required maxlength="120" autocomplete="postal-code"></label>
+        </div>
+        <label>Country<input name="country" required maxlength="120" autocomplete="country-name"></label>
+        <p id="checkoutError" class="error-state" hidden></p>
+        <button id="payButton" class="btn btn--block" type="submit">Continue to payment</button>
+      </form>
+      <aside class="summary-box">
+        <h2 style="margin-bottom:12px">Order summary</h2>
+        <div id="summaryItems"></div>
+        <div id="summarySavings"></div>
+        <div class="summary-total"><span>Total</span><strong id="summaryTotal">$0.00</strong></div>
+      </aside>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script src="/shared.js"></script>
+  <script src="/checkout.js"></script>
+</body>
+</html>

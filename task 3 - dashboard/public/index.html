@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">T</span><span>Taskly</span></div>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+      </nav>
+      <button class="sidebar-add" id="sidebarAdd" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add task</span>
+      </button>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h1>Task Dashboard</h1>
+        </div>
+        <button class="primary top-add" id="openCreate" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New task</span>
+        </button>
+      </header>
+
+      <section class="summary-grid" aria-label="Task summary">
+        <article class="summary-card"><div class="summary-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/></svg></div><div><span>Total tasks</span><strong id="totalCount">0</strong></div></article>
+        <article class="summary-card"><div class="summary-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></div><div><span>Pending</span><strong id="pendingCount">0</strong></div></article>
+        <article class="summary-card"><div class="summary-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg></div><div><span>Completed</span><strong id="completedCount">0</strong></div></article>
+      </section>
+
+      <section class="tasks-panel">
+        <div class="panel-heading">
+          <div><h2>My tasks</h2><p>Manage and track your work</p></div>
+          <div class="live-status" id="liveStatus" title="Live updates">
+            <span class="live-dot"></span><span id="liveStatusText">Connecting...</span>
+          </div>
+        </div>
+        <div class="controls">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+            <input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+          </label>
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="">All statuses</option><option>To do</option><option>In progress</option><option>Done</option>
+          </select>
+          <select id="priorityFilter" aria-label="Filter by priority">
+            <option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option>
+          </select>
+          <select id="sortSelect" aria-label="Sort due date">
+            <option value="due_asc">Due date: soonest</option><option value="due_desc">Due date: latest</option>
+          </select>
+        </div>
+        <div id="loadingState" class="state">Loading tasks...</div>
+        <div id="errorState" class="state error" hidden></div>
+        <div id="emptyState" class="state" hidden>No tasks found. Create one to get started.</div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="taskModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><h2 id="modalTitle">Add task</h2><button class="icon-button" type="button" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <label>Title<input id="title" maxlength="120" required></label>
+        <label>Description<textarea id="description" maxlength="2000" rows="4"></textarea></label>
+        <div class="form-row">
+          <label>Status<select id="status" required><option>To do</option><option>In progress</option><option>Done</option></select></label>
+          <label>Priority<select id="priority" required><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+        </div>
+        <label>Due date and time<input id="dueDate" type="datetime-local"></label>
+        <p class="form-error" id="formError" hidden></p>
+        <div class="modal-actions"><button class="secondary" type="button" data-close-modal>Cancel</button><button class="primary" type="submit" id="saveButton">Save task</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="modal" id="deleteModal" hidden>
+    <div class="modal-backdrop" data-close-delete></div>
+    <div class="modal-card delete-modal-card" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <div class="delete-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+      </div>
+      <h2 id="deleteTitle">Delete task?</h2>
+      <p id="deleteMessage">This task will be permanently deleted.</p>
+      <div class="modal-actions">
+        <button class="secondary" type="button" data-close-delete>Cancel</button>
+        <button class="danger-button" type="button" id="confirmDelete">Delete task</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — Storefront</title>
+  <link rel="stylesheet" href="/retail.css">
+</head>
+<body>
+  <div id="offerBar" class="offer-bar" hidden></div>
+  <div id="navbar"></div>
+  <main class="container main">
+    <div class="page-head"><h1>Shop</h1></div>
+    <div class="controls">
+      <input id="search" class="input" type="search" placeholder="Search products" aria-label="Search products">
+      <select id="category" class="select" aria-label="Category"><option value="">All categories</option></select>
+      <select id="sort" class="select" aria-label="Sort products"><option value="recommended">Sort: Recommended</option><option value="name">Name</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select>
+    </div>
+    <p id="resultCount" class="result-count" hidden></p>
+    <p id="shopError" class="error-state" hidden></p>
+    <div id="products" class="product-grid"></div>
+    <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+  </main>
+  <div id="footer"></div>
+  <script src="/shared.js"></script>
+  <script src="/shop.js"></script>
+</body>
+</html>

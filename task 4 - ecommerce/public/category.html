@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Category — Storefront</title>
+  <link rel="stylesheet" href="/retail.css">
+</head>
+<body>
+  <div id="offerBar" class="offer-bar" hidden></div>
+  <div id="navbar"></div>
+  <main class="container main">
+    <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop.html">Shop</a><span>/</span><span id="crumbName">Category</span></p>
+    <p id="categoryError" class="error-state" hidden></p>
+    <section id="categoryBanner" class="category-banner"><p style="color:#fff">Loading category...</p></section>
+    <div class="filter-strip">
+      <span id="categoryCount" class="muted" style="font-size:13px"></span>
+      <select id="sort" class="select" style="width:auto;margin-left:auto" aria-label="Sort products"><option value="name">Sort: Name</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select>
+    </div>
+    <div id="categoryProducts" class="product-grid"></div>
+  </main>
+  <div id="footer"></div>
+  <script src="/shared.js"></script>
+  <script src="/category.js"></script>
+</body>
+</html>

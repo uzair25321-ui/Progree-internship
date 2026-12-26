@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login — Storefront</title>
+  <link rel="stylesheet" href="/retail.css">
+</head>
+<body>
+  <div id="navbar"></div>
+  <main class="centered">
+    <section class="panel">
+      <h1>Login</h1>
+      <p class="subtitle">Sign in to your account.</p>
+      <form id="loginForm" novalidate>
+        <label>Email<input id="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Password<div class="password-field"><input id="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" required><button type="button" data-password-toggle="password">Show</button></div></label>
+        <p id="formError" class="error-state" role="alert" hidden></p>
+        <button class="btn btn--block" id="submitButton" type="submit">Login</button>
+      </form>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:20px">New here? <a href="/signup.html" style="color:var(--accent);font-weight:600">Create account</a></p>
+      <p id="sessionNotice" class="success-state" hidden></p>
+    </section>
+  </main>
+  <script src="/shared.js"></script>
+  <script src="/auth.js"></script>
+</body>
+</html>

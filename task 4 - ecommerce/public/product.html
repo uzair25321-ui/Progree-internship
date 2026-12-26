@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — Storefront</title>
+  <link rel="stylesheet" href="/retail.css">
+</head>
+<body>
+  <div id="offerBar" class="offer-bar" hidden></div>
+  <div id="navbar"></div>
+  <main class="container main">
+    <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop.html">Shop</a><span>/</span><span id="detailCrumb">Product</span></p>
+    <p id="productError" class="error-state" hidden></p>
+    <section id="productDetail" class="product-detail"></section>
+    <section id="reviewsSection" class="reviews-section" hidden></section>
+    <section id="relatedSection" class="section" hidden>
+      <div class="section-head"><h2>Related products</h2></div>
+      <div id="related" class="product-grid"></div>
+    </section>
+  </main>
+  <div id="stickyBuy" class="sticky-buy" hidden></div>
+  <div id="footer"></div>
+  <script src="/shared.js"></script>
+  <script src="/product.js"></script>
+</body>
+</html>

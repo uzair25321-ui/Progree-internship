@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile — Storefront</title>
+  <link rel="stylesheet" href="/retail.css">
+</head>
+<body>
+  <div id="offerBar" class="offer-bar" hidden></div>
+  <div id="navbar"></div>
+  <main class="container main">
+    <div class="account-head"><div><h1>Profile</h1><p>Manage your details, password and session security.</p></div><nav class="quick-links"><a class="quick-link" href="/dashboard.html">Dashboard</a><a class="quick-link" href="/orders.html">Orders</a><a class="quick-link active" href="/profile.html">Profile</a></nav></div>
+    <section class="profile-hero"><div id="avatar" class="avatar"></div><div><h2 id="profileDisplayName"></h2><p id="profileEmail" class="muted"></p><p id="memberSince" class="muted" style="font-size:12px"></p></div></section>
+    <p id="pageError" class="error-state" hidden></p>
+    <section id="profileMetrics" class="stats-row" style="margin-top:16px"></section>
+    <section id="profileRecent" class="panel-block"></section>
+    <div class="two-col" style="margin-top:18px">
+      <form id="nameForm" class="form-panel"><h2>Edit name</h2><label>Name<input id="profileName" maxlength="80" required></label><p id="nameError" class="form-feedback" hidden></p><button class="btn" type="submit">Save name</button></form>
+      <form id="passwordForm" class="form-panel"><h2>Change password</h2><label>Current password<div class="password-field"><input id="currentPassword" name="currentPassword" type="password" required autocomplete="current-password"><button type="button" data-password-toggle="currentPassword">Show</button></div></label><label>New password<div class="password-field"><input id="newPassword" name="newPassword" type="password" minlength="8" maxlength="72" required autocomplete="new-password"><button type="button" data-password-toggle="newPassword">Show</button></div></label><div class="strength-meter"><div class="strength-bars"><span></span><span></span><span></span><span></span></div><span id="strengthText" class="strength-text">Use 8+ characters with mixed case, numbers and symbols</span></div><label>Confirm new password<div class="password-field"><input id="confirmPassword" name="confirmPassword" type="password" minlength="8" maxlength="72" required autocomplete="new-password"><button type="button" data-password-toggle="confirmPassword">Show</button></div></label><p id="passwordError" class="form-feedback" hidden></p><button class="btn" type="submit">Change password</button></form>
+    </div>
+    <section class="panel-block" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h2>Session security</h2><p class="muted" style="font-size:13px">Sign out of other devices without losing your current session.</p></div><button id="revokeButton" class="btn btn--outline" type="button">Sign out of other devices</button><p id="securityFeedback" class="form-feedback" hidden></p></section>
+  </main>
+  <div id="footer"></div>
+  <script src="/shared.js"></script>
+  <script src="/profile.js"></script>
+</body>
+</html>

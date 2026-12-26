@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Uzair — student and full stack development intern portfolio">
+  <title>Uzair — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar shell" aria-label="Primary navigation">
+      <a class="brand" href="#hero" aria-label="Uzair, back to top">Uzair</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
+        <span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="active" href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-grid shell">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Portfolio</p>
+          <h1 id="hero-title">Uzair.</h1>
+          <p class="hero-role">Student &amp; Full Stack Development Intern at Progree</p>
+          <p class="hero-summary">I build thoughtful digital experiences and learn full stack development through real-world projects.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">View projects</a>
+            <a class="button button-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <figure class="hero-image-card reveal">
+          <svg viewBox="0 0 520 560" role="img" aria-label="Abstract portrait illustration of Uzair">
+            <rect width="520" height="560" rx="20" fill="#202530"/>
+            <circle cx="260" cy="220" r="118" fill="#5B8CFF"/>
+            <path d="M92 560c18-138 82-208 168-208s150 70 168 208Z" fill="#DCE4FF"/>
+            <circle cx="260" cy="220" r="88" fill="#181B23"/>
+            <path d="M172 560c12-89 39-134 88-134s76 45 88 134Z" fill="#5B8CFF"/>
+            <path d="M208 232h104" stroke="#F4F5F7" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="232" cy="214" r="7" fill="#F4F5F7"/>
+            <circle cx="288" cy="214" r="7" fill="#F4F5F7"/>
+          </svg>
+          <figcaption>Uzair / Developer</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="shell">
+        <header class="section-heading reveal">
+          <p class="eyebrow">Profile</p>
+          <h2 id="about-title">About</h2>
+        </header>
+        <div class="about-layout">
+          <p class="about-text reveal">I am Uzair, a student interested in building useful and accessible web applications. I am currently developing my full stack skills and gaining practical experience as a Full Stack Development Intern at Progree. I enjoy turning ideas into clean, responsive projects and continuing to learn through hands-on work.</p>
+          <div class="fact-grid">
+            <article class="fact-card reveal"><p>Focus</p><h3>Full stack development</h3></article>
+            <article class="fact-card reveal"><p>Role</p><h3>Development intern</h3></article>
+            <article class="fact-card reveal"><p>Approach</p><h3>Learn by building</h3></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="shell">
+        <header class="section-heading reveal">
+          <p class="eyebrow">Toolkit</p>
+          <h2 id="skills-title">Skills</h2>
+        </header>
+        <div class="skills-grid">
+          <article class="skill-group reveal">
+            <p>Stack</p>
+            <h3>Interface</h3>
+            <ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li><li>Next.js</li> <li>Node.js</li></ul>
+          </article>
+          <article class="skill-group reveal">
+            <p>Storage</p>
+            <h3>Database</h3>
+            <ul><li>MongoDB</li><li>MySQL</li> <li>PostgreSQL</li> <li>Convex</li> <li>Supabase</li></ul>
+          </article>
+          <article class="skill-group reveal">
+            <p>Tools</p>
+            <h3>Workflow</h3>
+            <ul><li>Git</li><li>vscode</li><li>Github</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <header class="section-heading reveal">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="projects-title">Projects</h2>
+        </header>
+
+        <article class="featured-project reveal">
+          <div class="project-copy">
+            <p>Featured / AI security</p>
+            <h3>Verifex</h3>
+            <p>Verifex is an advanced, forensic-grade web application that analyzes uploaded images to detect whether they are real or AI-generated (synthetic). This project was designed and developed in collaboration with a friend during our final year of college.</p>
+            <a class="text-link" href="https://uzairbuilds.tech" target="_blank" rel="noopener noreferrer">Visit Verifex <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="browser-preview" aria-label="Verifex browser preview">
+            <div class="browser-bar"><i></i><i></i><i></i></div>
+            <div class="preview-content">
+              <p>Media analysis</p>
+              <div class="preview-image">
+                <svg viewBox="0 0 180 180" aria-hidden="true">
+                  <rect width="180" height="180" rx="20" fill="#202530"/>
+                  <circle cx="90" cy="78" r="44" fill="#5B8CFF"/>
+                  <path d="M35 180c5-52 25-76 55-76s50 24 55 76Z" fill="#DCE4FF"/>
+                </svg>
+              </div>
+              <div class="analysis-row"><span>Analysis complete</span><strong>Verified</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <p>Project 02</p>
+            <h3>Careerly — Job Search & Hiring Platform</h3>
+            <p>Careerly is a modern full-stack job search and hiring platform that connects job seekers, companies, and administrators within a single unified system. The goal of this platform is to make the job search, hiring process, candidate management, and communication simple, organized, and secure.</p>
+            <a class="text-link" href="https://uzairbuilds.tech" aria-label="Dummy project placeholder">View project <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card reveal">
+            <p>Project 03</p>
+            <h3>Anywhere AI — Your AI Assistant in Any App</h3>
+            <p>I designed and developed the complete product from scratch—including the Windows desktop application, the custom installer, and the official website.</p>
+            <a class="text-link" href="https://uzairbuilds.tech" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="shell">
+        <header class="contact-heading reveal">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Let’s build something useful.</h2>
+        </header>
+        <div class="contact-layout">
+          <div class="contact-aside reveal">
+            <p>Have a question or opportunity? Send a message and your email app will open with it ready to send.</p>
+            <div class="social-links" aria-label="Social profiles">
+              <a href="mailto:uzair25321@gmail.com">Email <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/uzair25321-ui" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://linkedin.com/in/muhammad-uzair-649b04414" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <form id="contact-form" novalidate class="reveal">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required minlength="2">
+              <span class="error" id="name-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <span class="error" id="email-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+              <span class="error" id="message-error"></span>
+            </div>
+            <button class="button button-primary" type="submit">Open email app</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <p>&copy; <span id="year"></span> Uzair</p>
+      <p>Student / Full stack development</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
